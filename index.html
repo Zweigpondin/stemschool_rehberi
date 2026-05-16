@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM Okulu Etiketi İnteraktif Başvuru Rehberi</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e3a8a;
+            --secondary: #0284c7;
+            --accent: #f97316;
+            --success: #10b981;
+            --warning: #f97316;
+            --bg-main: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-main: #334155;
+            --text-dark: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(2, 132, 199, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(249, 115, 22, 0.05) 0px, transparent 50%);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+        }
+
+        header h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* İnteraktif Akış Çizelgesi - Premium Tasarım */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            background: var(--bg-card);
+            padding: 12px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+            backdrop-filter: blur(10px);
+            margin-bottom: 35px;
+            overflow-x: auto;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .timeline-step {
+            flex: 1;
+            text-align: center;
+            padding: 16px 12px;
+            background: transparent;
+            color: var(--text-main);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 160px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timeline-step:hover {
+            background: rgba(2, 132, 199, 0.08);
+            color: var(--secondary);
+        }
+
+        .timeline-step.active {
+            background: linear-gradient(135deg, var(--secondary), var(--primary-light));
+            color: white;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Akordeon Adımlar - Kart Yapısı */
+        .step-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .step-section.open {
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .step-header {
+            background: linear-gradient(to right, #f8fafc, #ffffff);
+            padding: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+
+        .step-header:hover {
+            background: #f1f5f9;
+            color: var(--secondary);
+        }
+
+        .step-content {
+            padding: 30px;
+            display: none;
+            background: #ffffff;
+            border-top: 1px solid #f1f5f9;
+            animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .step-section.open .step-content {
+            display: block;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, var(--accent), #ea580c);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(249, 115, 22, 0.2);
+        }
+
+        /* İçerik Düzenlemeleri */
+        h3 {
+            color: var(--text-dark);
+            font-size: 1.15rem;
+            margin: 25px 0 12px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 24px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* İpucu ve Uyarı Kutuları - Yeni Tasarım */
+        .box-tip {
+            background-color: #f0fdf4;
+            border-left: 5px solid var(--success);
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 8px;
+            color: #166534;
+            font-size: 0.95rem;
+        }
+
+        .box-alert {
+            background-color: #fff7ed;
+            border-left: 5px solid var(--warning);
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 8px;
+            color: #9a3412;
+            font-size: 0.95rem;
+        }
+
+        /* Tablo Tasarımı - Premium Görünüm */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--text-dark);
+            font-weight: 700;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            border-bottom: 1px solid #f1f5f9;
+            background: #ffffff;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Kriter Simülatörü Kontrol Paneli */
+        .simulator {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            margin-top: 25px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .simulator h3 {
+            margin-top: 0;
+            color: var(--primary-light);
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        select:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #ffffff;
+            border-left: 5px solid var(--secondary);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Animasyonlar */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 60px;
+            font-weight: 400;
+        }
+
+        /* Mobil Uyum Tasarımı */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            .container { margin: 20px auto; }
+            .step-header { padding: 18px; font-size: 1.1rem; }
+            .step-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>STEM Okulu Etiketi Başvuru Kılavuzu</h1>
+        <p>Öğretmenler İçin Adım Adım Etkileşimli Eylem Planı ve İpuçları</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="timeline">
+            <div class="timeline-step active" onclick="toggleSection(1)">1. Bireysel Kayıt</div>
+            <div class="timeline-step" onclick="toggleSection(2)">2. Okul Eşleşmesi</div>
+            <div class="timeline-step" onclick="toggleSection(3)">3. Kanıt Hazırlama</div>
+            <div class="timeline-step" onclick="toggleSection(4)">4. Öz Değerlendirme</div>
+            <div class="timeline-step" onclick="toggleSection(5)">5. Ödül ve Seviyeler</div>
+        </div>
+
+        <div id="step1" class="step-section open">
+            <div class="step-header" onclick="toggleSection(1)">
+                <span>1. Adım: Platformda Öğretmen Hesabı Açma</span>
+                <span class="badge">BAŞLANGIÇ</span>
+            </div>
+            <div class="step-content">
+                <p>Başvuru sürecinin sağlıklı yürütülebilmesi için öncelikle okuldaki yürütücü veya projeye destek verecek öğretmenlerin bireysel hesap açması gerekir.</p>
+                
+                <div class="box-tip">
+                    <strong>💡 Öğretmen Odası İpucu:</strong> Kayıt esnasında sistem sizden kurumsal e-posta istemez. İleride şifre kurtarma veya bildirim takibi için sık kullandığınız <strong>kişisel e-posta adresinizi</strong> yazmalısınız.
+                </div>
+
+                <h3>Kayıt Formu Kontrol Listesi:</h3>
+                <ul>
+                    <li><strong>Kullanıcı Adı:</strong> En az 8 karakter olmalı, Türkçe karakter (`ı, ş, ğ, ç, ö, ü`) içermemeli ve boşluk bırakılmamalıdır.</li>
+                    <li><strong>Ad / Soyadı:</strong> Uluslararası geçerlilik için pasaport veya e-okul sistemindeki gibi İngilizce karakterlerle (Örn: `Yusuf` veya `Tugba`) doldurulması önerilir.</li>
+                    <li><strong>Güvenlik Doğrulaması:</strong> Formun en altında yer alan basit matematik işlemini çözerek gerçek kullanıcı olduğunuzu doğrulayın.</li>
+                </ul>
+
+                <div class="box-alert">
+                    <strong>⚠️ Önemli Uyarı:</strong> Formu gönderdikten sonra e-posta kutunuza bir aktivasyon bağlantısı gelecektir. Bu bağlantıya tıklamadan sisteme giriş yapamazsınız. Gereksiz (Spam) klasörünü mutlaka kontrol edin.
+                </div>
+            </div>
+        </div>
+
+        <div id="step2" class="step-section">
+            <div class="step-header" onclick="toggleSection(2)">
+                <span>2. Adım: Okulu Bulma ve Kurumsal Bağlantı</span>
+                <span class="badge">EŞLEŞME</span>
+            </div>
+            <div class="step-content">
+                <p>Hesabınızı aktif ettikten sonra kendinizi sisteme kayıtlı olan okulumuza bağlamanız gerekir. Böylece tüm öğretmenler tek bir okul profili altında kanıt biriktirebilir.</p>
+                
+                <div class="box-tip">
+                    <strong>💡 Okul Arama İpucu:</strong> Okul adını aratırken kelimeleri kısaltmadan yazın. Eğer okul daha önce sisteme eklenmişse doğrudan <strong>"Join this Organisation" (Bu Kuruma Katıl)</strong> butonuna basmanız yeterlidir. Okul yöneticisi veya sistem sizi otomatik olarak onaylayacaktır.
+                </div>
+
+                <div class="box-alert">
+                    <strong>⚠️ Çoklu Hesap Uyarısı:</strong> Aynı okul için farklı öğretmenlerin sıfırdan mükerrer okul profili açması puanların bölünmesine yol açar. Herkesin tek bir ortak okul profiline katıldığından emin olun.
+                </div>
+            </div>
+        </div>
+
+        <div id="step3" class="step-section">
+            <div class="step-header" onclick="toggleSection(3)">
+                <span>3. Adım: Okul Uygulama Kanıtı (SPE) Yükleme Metodolojisi</span>
+                <span class="badge">KRİTİK ADIM</span>
+            </div>
+            <div class="step-content">
+                <p>Okulunuzun STEM stratejisini kanıtlayan belgeleri (etkinlikler, geziler, raporlar) sisteme yüklediğiniz alandır. Yüklenen veriler Avrupa Okul Ağı moderatörleri tarafından incelenir.</p>
+                
+                <div class="box-alert">
+                    <strong>🔴 KVKK ve Öğrenci Yüzleri Kuralı:</strong> Yüklenecek fotoğraflarda öğrencilerin yüzleri kesinlikle net görünmemelidir. Arkadan çekilmiş, odak noktası materyal olan veya yüzleri kapatılmış görseller yüklenmelidir. Aksi takdirde kanıt doğrudan reddedilir.
+                </div>
+
+                <div class="box-tip">
+                    <strong>💡 Dil Kuralları:</strong> Kanıt formunun başlığı ve açıklaması **İngilizce** yazılmalıdır. Ancak forma ek olarak yükleyeceğiniz resmi izin belgeleri, zümre kararları veya ders planları **Türkçe kalabilir**.
+                </div>
+
+                <div class="simulator">
+                    <h3>🔮 İnteraktif Kriter Eşleştirme Motoru</h3>
+                    <p>Okulda yaptığınız faaliyeti seçerek sistemde hangi kritere yüklemeniz gerektiğini anında görün:</p>
+                    
+                    <select id="activitySelect" onchange="simulateCriterion()">
+                        <option value="">-- Lütfen Okulda Yaptığınız Bir Etkinlik Seçin --</option>
+                        <option value="robotik">Kodlama kitleri, mBlock, Kodit veya robotik setlerle sınıf içi uygulamalar</option>
+                        <option value="disiplin">Fen, Matematik ve Sosyal Bilgiler öğretmenlerinin ortak çevre/su projesi</option>
+                        <option value="yerel">Öğrencilerin mahalledeki su/atık sorununu çözmek için geliştirdiği yerel anketler</option>
+                        <option value="canva">Öğretmenlerin katıldığı Scientix, STEM Academy veya Canva yapay zeka eğitimleri</option>
+                        <option value="nezaket">Akran nezaketini yaygınlaştırmak, okul içi zorbalığı önlemek için kurulan panolar</option>
+                    </select>
+
+                    <div id="simResult" class="result-box" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="step4" class="step-section">
+            <div class="step-header" onclick="toggleSection(4)">
+                <span>4. Adım: Öz Değerlendirme Formunu Doldurma</span>
+                <span class="badge">ANKET</span>
+            </div>
+            <div class="step-content">
+                <p>Okul koordinatörü öğretmen tarafından doldurulan 21 soruluk resmi tanı testidir. Okulun genel STEM politikasını doğrular.</p>
+                
+                <div class="box-alert">
+                    <strong>⚠️ Müdür Onay Mektubu (Declaration Letter):</strong> Ankete başlamadan önce sistemdeki hazır PDF şablonu indirilip okul müdürüne imzalattırılmalı, mühürlenmeli ve sisteme geri yüklenmelidir. Bu mektup taranıp yüklenmeden anket soruları aktifleşmez.
+                </div>
+
+                <div class="box-tip">
+                    <strong>⏳ 2 Yıl Kuralı:</strong> Anketi gönderdiğiniz gün, sistem geriye dönük olarak sadece son 2 yıl içinde onaylanmış olan kanıtlarınızı (SPE) puanlamaya dahil eder. Eski veya henüz onay almamış kanıtlar değerlendirilmez.
+                </div>
+            </div>
+        </div>
+
+        <div id="step5" class="step-section">
+            <div class="step-header" onclick="toggleSection(5)">
+                <span>5. Adım: Etiket Seviyeleri ve Başvuru Sonrası</span>
+                <span class="badge">ÖDÜL</span>
+            </div>
+            <div class="step-content">
+                <p>Başvurunuz onaylandığında, puan ve kanıt durumunuza göre okulunuza 18 ay geçerli bir uluslararası unvan tanımlanır.</p>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Etiket Tipi</th>
+                                <th>Baraj Puan</th>
+                                <th>Gerekli Kanıt (SPE) Kriteri</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🥉 <strong>Competent (Bronz)</strong></td>
+                                <td>22+ Puan</td>
+                                <td>En az 1 adet onaylanmış kanıt yeterlidir.</td>
+                            </tr>
+                            <tr>
+                                <td>🥈 <strong>Proficient (Gümüş)</strong></td>
+                                <td>28+ Puan</td>
+                                <td>En az 3 adet kanıtın sistemde "Yayımlanmış" olması ve tüm ana alanların desteklenmesi.</td>
+                            </tr>
+                            <tr>
+                                <td>🥇 <strong>Expert (Altın)</strong></td>
+                                <td>35+ Puan</td>
+                                <td>En az 7 adet kanıtın sistemde "Yayımlanmış" olması ve 21 kriterin tamamından kanıt bulunması.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="box-tip">
+                    <strong>🚀 Gelişim Döngüsü:</strong> Etiketi aldıktan 12 ay sonra, okulunuzdaki yeni kanıtları yükleyerek bir üst seviyedeki etikete (Örn: Bronz'dan Altın Uzmanlığa) yükselmek için yeniden değerlendirme talep edebilirsiniz.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>STEM Okulu Etiketi Etkileşimli Başvuru Portalı ve Öğretmen Modülleri © 2026</p>
+    </footer>
+
+    <script>
+        function toggleSection(stepNumber) {
+            for(let i=1; i<=5; i++) {
+                document.getElementById('step' + i).classList.remove('open');
+                document.getElementsByClassName('timeline-step')[i-1].classList.remove('active');
+            }
+            document.getElementById('step' + stepNumber).classList.add('open');
+            document.getElementsByClassName('timeline-step')[stepNumber-1].classList.add('active');
+            document.getElementById('step' + stepNumber).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function simulateCriterion() {
+            const select = document.getElementById('activitySelect');
+            const resultBox = document.getElementById('simResult');
+            
+            const mapping = {
+                'robotik': '<strong>Sistem Karşılığı:</strong> <br>🔹 <strong>Kategori:</strong> Infrastructure (Altyapı) <br>🔹 <strong>Kriter:</strong> Access to technology and equipment <br><br>💡 <em>İpucu: Kodlama kitlerinin fotoğraflarını ve öğrenci ürün dosyalarını buraya ekleyin.</em>',
+                'disiplin': '<strong>Sistem Karşılığı:</strong> <br>🔹 <strong>Kategori:</strong> Curriculum Implementation (Müfredat) <br>🔹 <strong>Kriter:</strong> Interdisciplinary instruction <br><br>💡 <em>İpucu: Farklı branş öğretmenlerinin imzaladığı ortak proje planını kanıt yapın.</em>',
+                'yerel': '<strong>Sistem Karşılığı:</strong> <br>🔹 <strong>Kategori:</strong> Connections (Bağlantılar) <br>🔹 <strong>Kriter:</strong> With local communities / Instruction: PBL <br><br>💡 <em>İpucu: Velilerden veya mahalle sakinlerinden alınan geri bildirim formlarını ekleyin.</em>',
+                'canva': '<strong>Sistem Karşılığı:</strong> <br>🔹 <strong>Kategori:</strong> Professionalisation of staff (Personel Gelişimi) <br>🔹 <strong>Kriter:</strong> Professional development <br><br>💡 <em>İpucu: Alınan katılım sertifikalarını veya kurs onay yazılarını tek PDF yaparak yükleyin.</em>',
+                'nezaket': '<strong>Sistem Karşılığı:</strong> <br>🔹 <strong>Kategori:</strong> School leadership and culture (Okul Kültürü) <br>🔹 <strong>Kriter:</strong> Inclusive culture <br><br>💡 <em>İpucu: Akran nezaketi panosunun ve uygulanan anket grafiklerinin görsellerini ekleyin.</em>'
+            };
+
+            if(select.value) {
+                resultBox.innerHTML = mapping[select.value];
+                resultBox.style.display = 'block';
+            } else {
+                resultBox.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
